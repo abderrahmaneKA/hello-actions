@@ -13,14 +13,25 @@ permissions:
 jobs:
   greet:
     runs-on: ubuntu-latest
+    outputs:
+      greeting: ${{ steps.hello.outputs.greeting }}
     env:
       WHO: ${{ inputs.who || 'world' }}
     steps:
       - uses: actions/checkout@v6
-      - name: Say hello
+      - id: hello
+        run: echo "greeting=Hello, $WHO!" >> "$GITHUB_OUTPUT"
+  report:
+    needs: greet
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build a report
+        env:
+          GREETING: ${{ needs.greet.outputs.greeting }}
         run: |
-          echo "Hello, $WHO!"
-          echo "Event: ${{ github.event_name }} on branch ${{ github.ref_name }}"
-          ls -la
-      - name: Write a summary
-        run: echo "### Greeted $WHO from ${{ github.event_name }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "$GREETING" > report.txt
+          date -u >> report.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: report.txt
