@@ -1,0 +1,26 @@
+name: Hello Actions
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      who:
+        description: Who to greet
+        default: world
+
+permissions:
+  contents: read
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    env:
+      WHO: ${{ inputs.who || 'world' }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Say hello
+        run: |
+          echo "Hello, $WHO!"
+          echo "Event: ${{ github.event_name }} on branch ${{ github.ref_name }}"
+          ls -la
+      - name: Write a summary
+        run: echo "### Greeted $WHO from ${{ github.event_name }}" >> "$GITHUB_STEP_SUMMARY"
