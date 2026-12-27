@@ -21,6 +21,12 @@ jobs:
       - uses: actions/checkout@v6
       - id: hello
         run: echo "greeting=Hello, $WHO!" >> "$GITHUB_OUTPUT"
+      - name: Use a secret
+        env:
+          TOKEN : ${{secrets.DEMO_TOKEN}}
+        run: |
+          echo "Token length: ${#TOKEN}"
+          echo "Token $TOKEN"
   report:
     needs: greet
     runs-on: ubuntu-latest
