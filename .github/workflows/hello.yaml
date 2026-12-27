@@ -27,6 +27,8 @@ jobs:
         run: |
           echo "Token length: ${#TOKEN}"
           echo "Token $TOKEN"
+      - name: fail
+        run: exit 1
   report:
     needs: greet
     runs-on: ubuntu-latest
