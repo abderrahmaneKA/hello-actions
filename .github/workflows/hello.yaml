@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  greet:
+  hello:
     runs-on: ubuntu-latest
     outputs:
       greeting: ${{ steps.hello.outputs.greeting }}
@@ -28,7 +28,7 @@ jobs:
           echo "Token length: ${#TOKEN}"
           echo "Token $TOKEN"
   report:
-    needs: greet
+    needs: hello
     runs-on: ubuntu-latest
     steps:
       - name: Build a report
